@@ -6,6 +6,7 @@ import { copyText } from "@/lib/browser-actions";
 import { SITE, STATS } from "@/lib/site-config";
 
 import { LogoMark } from "./LogoMark";
+import { SocialStrip } from "./SocialStrip";
 
 async function shareSite() {
   const url = window.location.href;
@@ -25,7 +26,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[min(100svh,62rem)] w-full items-center overflow-hidden px-5 pb-20 pt-14 md:px-10 md:pt-16"
+      className="relative flex min-h-[min(100svh,62rem)] w-full items-center overflow-hidden px-5 pb-20 pt-28 md:px-10"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="bg-tactical-grid absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
@@ -58,7 +59,9 @@ export function Hero() {
           تقديم محتوى أعمق وأدق.
         </p>
 
-        <div className="fade-up mt-9 flex w-full flex-col items-center justify-center gap-3 [animation-delay:400ms] sm:w-auto sm:flex-row">
+        <SocialStrip className="fade-up mt-8 [animation-delay:360ms]" />
+
+        <div className="fade-up mt-8 flex w-full flex-col items-center justify-center gap-3 [animation-delay:400ms] sm:w-auto sm:flex-row">
           <Button asChild variant="gold" size="xl" className="w-full sm:w-auto">
             <a href="#paypal">
               <Heart />

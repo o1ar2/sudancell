@@ -7,7 +7,6 @@ import { PayPalSupport } from "@/components/site/PayPalSupport";
 import { ShareSection } from "@/components/site/ShareSection";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { SocialStrip } from "@/components/site/SocialStrip";
 import { Socials } from "@/components/site/Socials";
 
 const TITLE = "ادعم الخلية التكتيكية السودانية | Sudanese Tactical Cell";
@@ -33,7 +32,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen w-full bg-background text-foreground">
-      <SocialStrip />
       <SiteHeader />
       <main>
         <Hero />
