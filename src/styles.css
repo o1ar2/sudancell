@@ -192,19 +192,8 @@
   background-image: radial-gradient(closest-side, color-mix(in oklab, var(--primary) 12%, transparent), transparent);
 }
 
-@utility ring-spin {
-  background-image: conic-gradient(from 0deg, var(--primary), var(--success), var(--flag-red), var(--primary-glow), var(--primary));
-  animation: ring-spin 9s linear infinite;
-}
-
 @utility fade-up {
   animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-
-@keyframes ring-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes fade-up {
@@ -234,7 +223,6 @@
     scroll-behavior: auto;
   }
 
-  .ring-spin,
   .fade-up {
     animation: none;
   }
