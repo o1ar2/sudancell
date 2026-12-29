@@ -4,7 +4,6 @@ export const PLACEHOLDER_URL = "#";
 export const SITE = {
   nameAr: "الخلية التكتيكية السودانية",
   nameEn: "Sudanese Tactical Cell",
-  initials: "X SD",
   email: "info@sudanesetacticalcell.cv",
   shareText: "ادعم الخلية التكتيكية السودانية | Sudanese Tactical Cell",
   paypalUrl: PLACEHOLDER_URL,

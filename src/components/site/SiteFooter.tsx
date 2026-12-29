@@ -8,9 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="w-full border-t border-border bg-card/40">
       <div className="flex w-full flex-col items-center gap-5 px-5 py-12 text-center md:px-10">
-        <span className="flex size-14 items-center justify-center rounded-full border border-primary/40 bg-background">
-          <LogoMark className="size-10" />
-        </span>
+        <LogoMark className="size-16" />
         <div>
           <p className="font-display text-lg font-bold text-foreground">{SITE.nameAr}</p>
           <p dir="ltr" className="text-xs tracking-[0.3em] text-muted-foreground">
