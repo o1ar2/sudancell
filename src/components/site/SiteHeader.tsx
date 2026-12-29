@@ -3,6 +3,8 @@ import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site-config";
 
+import { LogoMark } from "./LogoMark";
+
 const NAV = [
   { href: "#paypal", label: "PayPal" },
   { href: "#banks", label: "البنوك" },
@@ -17,8 +19,8 @@ export function SiteHeader() {
       <div className="flag-stripe h-0.5 w-full" />
       <div className="flex h-16 w-full items-center justify-between gap-4 px-5 md:px-10">
         <a href="#top" className="flex min-w-0 items-center gap-3">
-          <span className="bg-gold-gradient flex size-9 shrink-0 items-center justify-center rounded-full text-[11px] font-black text-primary-foreground">
-            {SITE.initials}
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/40 bg-background">
+            <LogoMark className="size-7" />
           </span>
           <span className="truncate font-display text-sm font-bold text-foreground md:text-base">
             {SITE.nameAr}

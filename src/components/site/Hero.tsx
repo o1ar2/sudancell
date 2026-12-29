@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { copyText } from "@/lib/browser-actions";
 import { SITE, STATS } from "@/lib/site-config";
 
+import { LogoMark } from "./LogoMark";
+
 async function shareSite() {
   const url = window.location.href;
   if (typeof navigator.share === "function") {
@@ -38,12 +40,7 @@ export function Hero() {
           <div className="ring-spin absolute inset-0 rounded-full" />
           <div className="absolute inset-1 flex items-center justify-center rounded-full bg-background">
             <div className="flex size-full items-center justify-center rounded-full border border-primary/30 bg-card">
-              <span
-                dir="ltr"
-                className="text-gold-gradient font-display text-4xl font-black tracking-widest md:text-5xl"
-              >
-                {SITE.initials}
-              </span>
+              <LogoMark className="size-24 md:size-28" />
             </div>
           </div>
           <span className="absolute -bottom-1 start-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-success/40 bg-background px-3 py-1 text-[11px] font-bold text-success rtl:translate-x-1/2">
