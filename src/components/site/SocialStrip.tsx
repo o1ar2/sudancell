@@ -5,12 +5,12 @@ import { SOCIAL_ICONS } from "./social-icons";
 
 const ORDER: SocialId[] = ["facebook", "youtube", "tiktok", "x", "instagram", "telegram", "whatsapp"];
 
-/** شريط أفقي واحد لأيقونات التواصل تحت الترويسة، يُمرَّر أفقيًا على الجوال. */
+/** شريط أفقي واحد لأيقونات التواصل أعلى الصفحة فوق الترويسة، يُمرَّر أفقيًا على الجوال. */
 export function SocialStrip() {
   return (
     <nav
       aria-label="حسابات التواصل"
-      className="relative z-10 mt-[4.25rem] w-full border-b border-border bg-card/60 backdrop-blur-md"
+      className="relative z-10 w-full border-b border-border bg-card/60 backdrop-blur-md"
     >
       <div className="scrollbar-none w-full overflow-x-auto overscroll-x-contain">
         <ul className="mx-auto flex w-max items-stretch px-3 md:px-8">

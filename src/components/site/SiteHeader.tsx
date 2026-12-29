@@ -15,7 +15,7 @@ const NAV = [
 
 export function SiteHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/70 backdrop-blur-xl">
       <div className="flag-stripe h-0.5 w-full" />
       <div className="grid min-h-16 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 sm:px-5 md:px-10 lg:flex lg:justify-between lg:gap-6">
         <a href="#top" className="flex min-w-0 items-center gap-2 sm:gap-3">

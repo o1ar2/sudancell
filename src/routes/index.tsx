@@ -33,9 +33,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <div className="min-h-screen w-full bg-background text-foreground">
+      <SocialStrip />
       <SiteHeader />
       <main>
-        <SocialStrip />
         <Hero />
         <PayPalSupport />
         <Banks />
