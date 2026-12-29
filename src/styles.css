@@ -75,6 +75,7 @@
   --color-success: var(--success);
   --color-flag-red: var(--flag-red);
   --color-primary-glow: var(--primary-glow);
+  --color-logo-surface: var(--logo-surface);
   --font-sans: "Tajawal", "Cairo", system-ui, sans-serif;
   --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
 }
@@ -100,6 +101,7 @@
   --accent-foreground: oklch(0.97 0 0);
   --success: oklch(0.68 0.17 150);
   --flag-red: oklch(0.6 0.21 25);
+  --logo-surface: oklch(1 0 0);
   --destructive: oklch(0.62 0.21 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(1 0 0 / 10%);

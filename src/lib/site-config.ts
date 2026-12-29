@@ -1,3 +1,10 @@
+import blueNileLogo from "@/assets/bank-bluenile-mashreq.png.asset.json";
+import faisalLogo from "@/assets/bank-faisal.png.asset.json";
+import bokLogo from "@/assets/bank-khartoum.png.asset.json";
+import nileLogo from "@/assets/bank-nile.png.asset.json";
+import omdurmanLogo from "@/assets/bank-omdurman.png.asset.json";
+import myCashyLogo from "@/assets/wallet-mycashy.png.asset.json";
+
 // كل القيم هنا مؤقتة (placeholders) وتُحدّث لاحقًا من مكان واحد.
 export const PLACEHOLDER_URL = "#";
 
@@ -17,19 +24,39 @@ export const STATS = [
 
 export const PLACEHOLDER_ACCOUNT = "0000000000";
 
-export const BANKS = [
-  "بنك الخرطوم (بنكك)",
-  "بنك أم درمان الوطني",
-  "بنك فيصل الإسلامي",
-  "بنك النيل",
-  "بنك البركة السودان",
-  "بنك التضامن الإسلامي",
-  "البنك الزراعي السوداني",
-].map((name) => ({
-  name,
+export type SupportChannel = {
+  nameAr: string;
+  nameEn: string;
+  /** صورة الشعار الرسمي؛ عند غيابها تُعرض شارة أحرف باسم الجهة. */
+  logoUrl?: string;
+  badge: string;
+  accountName: string;
+  accountNumber: string;
+};
+
+const channel = (
+  nameAr: string,
+  nameEn: string,
+  badge: string,
+  logoUrl?: string,
+): SupportChannel => ({
+  nameAr,
+  nameEn,
+  badge,
+  ...(logoUrl ? { logoUrl } : {}),
   accountName: SITE.nameAr,
   accountNumber: PLACEHOLDER_ACCOUNT,
-}));
+});
+
+export const BANKS: SupportChannel[] = [
+  channel("بنك الخرطوم (بنكك)", "Bank of Khartoum", "BOK", bokLogo.url),
+  channel("بنك فيصل الإسلامي", "Faisal Islamic Bank", "FIB", faisalLogo.url),
+  channel("بنك النيل", "Bank of Nile", "BN", nileLogo.url),
+  channel("بنك أم درمان الوطني", "Omdurman National Bank", "ONB", omdurmanLogo.url),
+  channel("بنك النيل الأزرق المشرق", "Blue Nile Mashreq Bank", "BNMB", blueNileLogo.url),
+  channel("ماي كاشي", "MyCashy", "MC", myCashyLogo.url),
+  channel("بيبان", "BIBAN", "BIBAN"),
+];
 
 export const FAQS = [
   {

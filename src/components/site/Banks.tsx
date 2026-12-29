@@ -1,4 +1,4 @@
-import { Clock, Copy, Landmark } from "lucide-react";
+import { Clock, Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { copyText } from "@/lib/browser-actions";
@@ -21,7 +21,7 @@ export function Banks() {
       <div className="mx-auto flex w-full max-w-[110rem] flex-wrap justify-center gap-5">
         {BANKS.map((bank, index) => (
           <Reveal
-            key={bank.name}
+            key={bank.nameEn}
             delay={(index % 4) * 80}
             className="w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.84rem)] 2xl:w-[calc(25%-0.94rem)]"
           >
@@ -30,19 +30,37 @@ export function Banks() {
                 aria-hidden
                 className={`absolute inset-y-0 start-0 w-1 ${ACCENTS[index % ACCENTS.length] ?? "bg-primary"}`}
               />
-              <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-primary transition-colors group-hover:border-primary/50">
-                  <Landmark className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold text-foreground">{bank.name}</h3>
-                  <p className="truncate text-sm text-muted-foreground">
-                    اسم الحساب: {bank.accountName}
-                  </p>
-                </div>
+              <div className="bg-logo-surface flex h-24 w-full items-center justify-center rounded-xl px-6 py-4">
+                {bank.logoUrl ? (
+                  <img
+                    src={bank.logoUrl}
+                    alt={`شعار ${bank.nameAr}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="size-full object-contain"
+                  />
+                ) : (
+                  <span
+                    dir="ltr"
+                    aria-hidden
+                    className="font-display text-2xl font-black tracking-[0.2em] text-primary-foreground"
+                  >
+                    {bank.badge}
+                  </span>
+                )}
               </div>
 
-              <div className="mt-6 rounded-xl border border-dashed border-border bg-background/60 p-4">
+              <div className="mt-5 min-w-0">
+                <h3 className="text-lg font-bold text-foreground">{bank.nameAr}</h3>
+                <p dir="ltr" className="truncate text-end text-sm font-medium text-muted-foreground">
+                  {bank.nameEn}
+                </p>
+                <p className="mt-2 truncate text-sm text-muted-foreground">
+                  اسم الحساب: {bank.accountName}
+                </p>
+              </div>
+
+              <div className="mt-5 rounded-xl border border-dashed border-border bg-background/60 p-4">
                 <p className="mb-1 text-xs text-muted-foreground">رقم الحساب</p>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
                   <span
@@ -55,8 +73,8 @@ export function Banks() {
                     variant="glass"
                     size="sm"
                     className="shrink-0 rounded-full"
-                    aria-label={`نسخ رقم حساب ${bank.name}`}
-                    onClick={() => copyText(bank.accountNumber, `تم نسخ رقم حساب ${bank.name}`)}
+                    aria-label={`نسخ رقم حساب ${bank.nameAr}`}
+                    onClick={() => copyText(bank.accountNumber, `تم نسخ رقم حساب ${bank.nameAr}`)}
                   >
                     <Copy />
                     نسخ
