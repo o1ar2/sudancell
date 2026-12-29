@@ -16,6 +16,34 @@ export const SITE = {
   paypalUrl: PLACEHOLDER_URL,
 } as const;
 
+export type SocialId =
+  | "facebook"
+  | "youtube"
+  | "tiktok"
+  | "x"
+  | "instagram"
+  | "telegram"
+  | "whatsapp";
+
+/** الروابط المؤقتة تبقى PLACEHOLDER_URL حتى يرسل المالك الرابط الحقيقي. */
+export const SOCIALS: Record<SocialId, { name: string; caption: string; href: string }> = {
+  facebook: { name: "Facebook", caption: "+100K", href: PLACEHOLDER_URL },
+  youtube: {
+    name: "YouTube",
+    caption: "@SudaneseTacticalCell",
+    href: "https://www.youtube.com/@SudaneseTacticalCell",
+  },
+  tiktok: { name: "TikTok", caption: "+40K", href: PLACEHOLDER_URL },
+  x: { name: "X", caption: "@o1ar4", href: "https://x.com/o1ar4" },
+  instagram: {
+    name: "Instagram",
+    caption: "@sudanesetacticalcell",
+    href: "https://www.instagram.com/sudanesetacticalcell",
+  },
+  telegram: { name: "Telegram", caption: "@o1ar2", href: "https://t.me/o1ar2" },
+  whatsapp: { name: "WhatsApp", caption: "قناة واتساب", href: PLACEHOLDER_URL },
+};
+
 export const STATS = [
   { value: "+1,200", label: "داعم" },
   { value: "+35", label: "دولة" },

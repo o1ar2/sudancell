@@ -1,29 +1,11 @@
-import type { IconType } from "react-icons";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaTelegram,
-  FaTiktok,
-  FaWhatsapp,
-  FaXTwitter,
-  FaYoutube,
-} from "react-icons/fa6";
-
 import { handlePlaceholderClick } from "@/lib/browser-actions";
-import { PLACEHOLDER_URL } from "@/lib/site-config";
+import { PLACEHOLDER_URL, SOCIALS, type SocialId } from "@/lib/site-config";
 
 import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
+import { SOCIAL_ICONS } from "./social-icons";
 
-const SOCIALS: { name: string; href: string; Icon: IconType }[] = [
-  { name: "YouTube", href: PLACEHOLDER_URL, Icon: FaYoutube },
-  { name: "TikTok", href: PLACEHOLDER_URL, Icon: FaTiktok },
-  { name: "Instagram", href: PLACEHOLDER_URL, Icon: FaInstagram },
-  { name: "X", href: PLACEHOLDER_URL, Icon: FaXTwitter },
-  { name: "Facebook", href: PLACEHOLDER_URL, Icon: FaFacebookF },
-  { name: "Telegram", href: PLACEHOLDER_URL, Icon: FaTelegram },
-  { name: "WhatsApp", href: PLACEHOLDER_URL, Icon: FaWhatsapp },
-];
+const ORDER: SocialId[] = ["youtube", "tiktok", "instagram", "x", "facebook", "telegram", "whatsapp"];
 
 export function Socials() {
   return (
@@ -35,11 +17,16 @@ export function Socials() {
       />
 
       <ul className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
-        {SOCIALS.map(({ name, href, Icon }, index) => (
-          <li key={name} className="max-sm:last:col-span-2">
+        {ORDER.map((id, index) => {
+          const { name, href } = SOCIALS[id];
+          const Icon = SOCIAL_ICONS[id];
+          const external = href !== PLACEHOLDER_URL;
+          return (
+          <li key={id} className="max-sm:last:col-span-2">
             <Reveal delay={index * 60}>
               <a
                 href={href}
+                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 onClick={(event) => handlePlaceholderClick(event, href)}
                 className="group flex flex-col items-center gap-4 rounded-2xl border border-border bg-card px-4 py-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-foreground/40 hover:bg-secondary"
               >
@@ -50,7 +37,8 @@ export function Socials() {
               </a>
             </Reveal>
           </li>
-        ))}
+          );
+        })}
       </ul>
     </section>
   );

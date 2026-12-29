@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-[min(100svh,62rem)] w-full items-center overflow-hidden px-5 pb-20 pt-28 md:px-10"
+      className="relative flex min-h-[min(100svh,62rem)] w-full items-center overflow-hidden px-5 pb-20 pt-14 md:px-10 md:pt-16"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="bg-tactical-grid absolute inset-0 mask-[radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
