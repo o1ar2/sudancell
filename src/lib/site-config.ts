@@ -6,14 +6,12 @@ import omdurmanLogo from "@/assets/bank-omdurman.png.asset.json";
 import myCashyLogo from "@/assets/wallet-mycashy.png.asset.json";
 
 // كل محتوى الموقع القابل للتعديل يُحدّث من هنا.
-export const PLACEHOLDER_URL = "#";
-
 export const SITE = {
   nameAr: "الخلية التكتيكية السودانية",
   nameEn: "Sudanese Tactical Cell",
   email: "info@sudanesetacticalcell.cv",
   shareText: "ادعم الخلية التكتيكية السودانية | Sudanese Tactical Cell",
-  paypalUrl: "https://www.paypal.com/donate/?hosted_button_id=LKVWDLZ7WPM8W",
+  paypalUrl: "https://www.paypal.com/ncp/payment/LKVWDLZ7WPM8W",
 } as const;
 
 export type SocialId =
@@ -23,30 +21,47 @@ export type SocialId =
   | "x"
   | "instagram"
   | "telegram"
-  | "whatsapp";
+  | "messenger";
 
-/** الروابط المؤقتة تبقى PLACEHOLDER_URL حتى يرسل المالك الرابط الحقيقي. */
-export const SOCIALS: Record<SocialId, { name: string; caption: string; href: string }> = {
-  facebook: { name: "Facebook", caption: "+100K", href: PLACEHOLDER_URL },
+type SocialAccount = {
+  name: string;
+  handle: string;
+  /** يُعرض فقط للمنصات التي أرسل المالك عدد متابعيها. */
+  followers?: string;
+  href: string;
+};
+
+export const SOCIALS: Record<SocialId, SocialAccount> = {
+  facebook: {
+    name: "Facebook",
+    handle: "@o1ar2",
+    followers: "+100K",
+    href: "https://facebook.com/o1ar2",
+  },
   youtube: {
     name: "YouTube",
-    caption: "@SudaneseTacticalCell",
+    handle: "@SudaneseTacticalCell",
     href: "https://youtube.com/@SudaneseTacticalCell",
   },
-  tiktok: { name: "TikTok", caption: "+40K", href: PLACEHOLDER_URL },
-  x: { name: "X", caption: "@o1ar4", href: "https://x.com/o1ar4" },
+  tiktok: {
+    name: "TikTok",
+    handle: "@o1ar2",
+    followers: "+40K",
+    href: "https://tiktok.com/@o1ar2",
+  },
+  x: { name: "X", handle: "@o1ar4", href: "https://x.com/o1ar4" },
   instagram: {
     name: "Instagram",
-    caption: "@sudanesetacticalcell",
+    handle: "@sudanesetacticalcell",
     href: "https://instagram.com/sudanesetacticalcell",
   },
-  telegram: { name: "Telegram", caption: "@o1ar2", href: "https://t.me/o1ar2" },
-  whatsapp: { name: "WhatsApp", caption: "قناة واتساب", href: PLACEHOLDER_URL },
+  telegram: { name: "Telegram", handle: "@o1ar2", href: "https://t.me/o1ar2" },
+  messenger: { name: "Messenger", handle: "@o1ar2", href: "https://m.me/o1ar2" },
 };
 
 export const STATS = [
-  { value: "+1,200", label: "داعم" },
-  { value: "+35", label: "دولة" },
+  { value: "+100K", label: "متابع على Facebook" },
+  { value: "+40K", label: "متابع على TikTok" },
   { value: "7", label: "قنوات بنكية" },
 ] as const;
 
@@ -89,7 +104,7 @@ export const BANKS: SupportChannel[] = [
 export const FAQS = [
   {
     q: "كيف أدعم؟",
-    a: "اختر الطريقة الأنسب لك: الدعم عبر PayPal باختيار أحد المبالغ الجاهزة أو كتابة مبلغ مخصص، أو التحويل المباشر إلى أحد الحسابات البنكية السودانية الموضّحة في الصفحة بنسخ رقم الحساب من البطاقة.",
+    a: "اختر الطريقة الأنسب لك: الدعم عبر PayPal واختيار المبلغ في صفحة PayPal نفسها، أو التحويل المباشر إلى أحد الحسابات البنكية السودانية الموضّحة في الصفحة بنسخ رقم الحساب من البطاقة.",
   },
   {
     q: "هل الدعم آمن؟",
