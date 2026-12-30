@@ -87,7 +87,7 @@ const channel = (
   nameEn,
   badge,
   ...(logoUrl ? { logoUrl } : {}),
-  accountName: SITE.nameAr,
+  accountName: "عمر عبدالله",
   accountNumber,
 });
 
