@@ -5,7 +5,7 @@ import nileLogo from "@/assets/bank-nile.png.asset.json";
 import omdurmanLogo from "@/assets/bank-omdurman.png.asset.json";
 import myCashyLogo from "@/assets/wallet-mycashy.png.asset.json";
 
-// كل القيم هنا مؤقتة (placeholders) وتُحدّث لاحقًا من مكان واحد.
+// كل محتوى الموقع القابل للتعديل يُحدّث من هنا.
 export const PLACEHOLDER_URL = "#";
 
 export const SITE = {
@@ -13,7 +13,7 @@ export const SITE = {
   nameEn: "Sudanese Tactical Cell",
   email: "info@sudanesetacticalcell.cv",
   shareText: "ادعم الخلية التكتيكية السودانية | Sudanese Tactical Cell",
-  paypalUrl: PLACEHOLDER_URL,
+  paypalUrl: "https://www.paypal.com/donate/?hosted_button_id=LKVWDLZ7WPM8W",
 } as const;
 
 export type SocialId =
@@ -31,14 +31,14 @@ export const SOCIALS: Record<SocialId, { name: string; caption: string; href: st
   youtube: {
     name: "YouTube",
     caption: "@SudaneseTacticalCell",
-    href: "https://www.youtube.com/@SudaneseTacticalCell",
+    href: "https://youtube.com/@SudaneseTacticalCell",
   },
   tiktok: { name: "TikTok", caption: "+40K", href: PLACEHOLDER_URL },
   x: { name: "X", caption: "@o1ar4", href: "https://x.com/o1ar4" },
   instagram: {
     name: "Instagram",
     caption: "@sudanesetacticalcell",
-    href: "https://www.instagram.com/sudanesetacticalcell",
+    href: "https://instagram.com/sudanesetacticalcell",
   },
   telegram: { name: "Telegram", caption: "@o1ar2", href: "https://t.me/o1ar2" },
   whatsapp: { name: "WhatsApp", caption: "قناة واتساب", href: PLACEHOLDER_URL },
@@ -50,8 +50,6 @@ export const STATS = [
   { value: "7", label: "قنوات بنكية" },
 ] as const;
 
-export const PLACEHOLDER_ACCOUNT = "0000000000";
-
 export type SupportChannel = {
   nameAr: string;
   nameEn: string;
@@ -59,12 +57,14 @@ export type SupportChannel = {
   logoUrl?: string;
   badge: string;
   accountName: string;
+  /** نص لا رقم، للحفاظ على الأصفار البادئة. */
   accountNumber: string;
 };
 
 const channel = (
   nameAr: string,
   nameEn: string,
+  accountNumber: string,
   badge: string,
   logoUrl?: string,
 ): SupportChannel => ({
@@ -73,17 +73,17 @@ const channel = (
   badge,
   ...(logoUrl ? { logoUrl } : {}),
   accountName: SITE.nameAr,
-  accountNumber: PLACEHOLDER_ACCOUNT,
+  accountNumber,
 });
 
 export const BANKS: SupportChannel[] = [
-  channel("بنك الخرطوم (بنكك)", "Bank of Khartoum", "BOK", bokLogo.url),
-  channel("بنك فيصل الإسلامي", "Faisal Islamic Bank", "FIB", faisalLogo.url),
-  channel("بنك النيل", "Bank of Nile", "BN", nileLogo.url),
-  channel("بنك أم درمان الوطني", "Omdurman National Bank", "ONB", omdurmanLogo.url),
-  channel("بنك النيل الأزرق المشرق", "Blue Nile Mashreq Bank", "BNMB", blueNileLogo.url),
-  channel("ماي كاشي", "MyCashy", "MC", myCashyLogo.url),
-  channel("بيبان", "BIBAN", "BIBAN"),
+  channel("بنك الخرطوم (بنكك)", "Bank of Khartoum", "3779554", "BOK", bokLogo.url),
+  channel("بنك فيصل الإسلامي", "Faisal Islamic Bank", "51455024", "FIB", faisalLogo.url),
+  channel("بنك النيل", "Bank of Nile", "16954", "BN", nileLogo.url),
+  channel("بنك أم درمان الوطني", "Omdurman National Bank", "0927546", "ONB", omdurmanLogo.url),
+  channel("بنك النيل الأزرق المشرق", "Blue Nile Mashreq Bank", "69192227", "BNMB", blueNileLogo.url),
+  channel("ماي كاشي", "MyCashy", "400011653", "MC", myCashyLogo.url),
+  channel("بيبان", "BIBAN", "07040001165398", "BIBAN"),
 ];
 
 export const FAQS = [

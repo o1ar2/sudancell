@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PRESET_AMOUNTS, resolveAmount } from "@/lib/donation";
+import { paypalDonateUrl, PRESET_AMOUNTS, resolveAmount } from "@/lib/donation";
 
 describe("donation amount", () => {
   it("offers the preset amounts 5, 10, 25, 50 and 100", () => {
@@ -20,5 +20,11 @@ describe("donation amount", () => {
     expect(resolveAmount(null, "abc")).toBeNull();
     expect(resolveAmount(null, "0")).toBeNull();
     expect(resolveAmount(null, "-5")).toBeNull();
+  });
+
+  it("passes the amount to the PayPal donate link only when there is one", () => {
+    const base = "https://www.paypal.com/donate/?hosted_button_id=LKVWDLZ7WPM8W";
+    expect(paypalDonateUrl(base, 37.5)).toBe(`${base}&amount=37.5`);
+    expect(paypalDonateUrl(base, null)).toBe(base);
   });
 });

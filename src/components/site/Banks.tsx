@@ -1,4 +1,4 @@
-import { Clock, Copy } from "lucide-react";
+import { Copy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { copyText } from "@/lib/browser-actions";
@@ -8,6 +8,16 @@ import { Reveal } from "./Reveal";
 import { SectionHeading } from "./SectionHeading";
 
 const ACCENTS = ["bg-primary", "bg-success", "bg-flag-red"] as const;
+
+/** يصغّر الرقم الطويل بقدر الحاجة ليظهر كاملًا داخل البطاقة دون اقتطاع. */
+function accountNumberStyle(accountNumber: string) {
+  const spacing = accountNumber.length > 10 ? 0.04 : 0.18;
+  const widthInEm = (accountNumber.length * (0.62 + spacing)).toFixed(2);
+  return {
+    letterSpacing: `${spacing}em`,
+    fontSize: `min(var(--number-size), calc(100cqi / ${widthInEm}))`,
+  };
+}
 
 export function Banks() {
   return (
@@ -63,12 +73,15 @@ export function Banks() {
               <div className="mt-5 rounded-xl border border-dashed border-border bg-background/60 p-4">
                 <p className="mb-1 text-xs text-muted-foreground">رقم الحساب</p>
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                  <span
-                    dir="ltr"
-                    className="truncate text-end font-mono text-xl font-bold tracking-[0.18em] text-foreground md:text-2xl"
-                  >
-                    {bank.accountNumber}
-                  </span>
+                  <div className="@container min-w-0 [--number-size:1.25rem] md:[--number-size:1.5rem]">
+                    <span
+                      dir="ltr"
+                      style={accountNumberStyle(bank.accountNumber)}
+                      className="block text-end font-mono font-bold whitespace-nowrap text-foreground"
+                    >
+                      {bank.accountNumber}
+                    </span>
+                  </div>
                   <Button
                     variant="glass"
                     size="sm"
@@ -81,11 +94,6 @@ export function Banks() {
                   </Button>
                 </div>
               </div>
-
-              <p className="mt-4 flex items-center gap-2 text-xs text-primary">
-                <Clock className="size-3.5 shrink-0" />
-                سيتم تحديث الرقم قريبًا
-              </p>
             </article>
           </Reveal>
         ))}

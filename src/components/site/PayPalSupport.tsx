@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Info, Lock } from "lucide-react";
+import { Lock } from "lucide-react";
 import { FaPaypal } from "react-icons/fa6";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { PRESET_AMOUNTS, resolveAmount } from "@/lib/donation";
-import { PLACEHOLDER_URL, SITE } from "@/lib/site-config";
+import { paypalDonateUrl, PRESET_AMOUNTS, resolveAmount } from "@/lib/donation";
+import { SITE } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 import { Reveal } from "./Reveal";
@@ -16,6 +16,7 @@ export function PayPalSupport() {
   const [preset, setPreset] = useState<number | null>(25);
   const [custom, setCustom] = useState("");
   const amount = resolveAmount(preset, custom);
+  const invalid = amount === null && custom.trim() !== "";
 
   return (
     <section id="paypal" className="relative w-full px-5 py-20 md:px-10 md:py-28">
@@ -87,21 +88,17 @@ export function PayPalSupport() {
               asChild
               variant="gold"
               size="xl"
-              className={cn("w-full md:w-auto md:min-w-80", amount === null && "opacity-60")}
+              className={cn("w-full md:w-auto md:min-w-80", invalid && "opacity-60")}
             >
               <a
-                href={SITE.paypalUrl}
-                aria-disabled={amount === null}
+                href={paypalDonateUrl(SITE.paypalUrl, amount)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={invalid}
                 onClick={(event) => {
-                  if (amount === null) {
-                    event.preventDefault();
-                    toast.error("اكتب مبلغًا صحيحًا (1$ أو أكثر)");
-                    return;
-                  }
-                  if (SITE.paypalUrl === PLACEHOLDER_URL) {
-                    event.preventDefault();
-                    toast("رابط PayPal سيتم تحديثه قريبًا");
-                  }
+                  if (!invalid) return;
+                  event.preventDefault();
+                  toast.error("اكتب مبلغًا صحيحًا (1$ أو أكثر)");
                 }}
               >
                 <FaPaypal />
@@ -118,10 +115,6 @@ export function PayPalSupport() {
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Lock className="size-4 shrink-0 text-success" />
               يتم الدفع بأمان داخل منصة PayPal
-            </p>
-            <p className="flex items-start gap-2 rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-              <Info className="mt-0.5 size-4 shrink-0 text-primary" />
-              ملاحظة: رابط PayPal مؤقت حاليًا وسيتم تحديثه لاحقًا.
             </p>
           </div>
         </div>

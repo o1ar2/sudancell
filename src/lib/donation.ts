@@ -11,3 +11,11 @@ export function resolveAmount(preset: number | null, custom: string): number | n
   if (!Number.isFinite(value) || value < 1) return null;
   return Math.round(value * 100) / 100;
 }
+
+/** رابط التبرع مع المبلغ في معامل amount عند توفره. */
+export function paypalDonateUrl(baseUrl: string, amount: number | null): string {
+  if (amount === null) return baseUrl;
+  const url = new URL(baseUrl);
+  url.searchParams.set("amount", String(amount));
+  return url.toString();
+}
