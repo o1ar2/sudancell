@@ -1,9 +1,9 @@
-import blueNileLogo from "@/assets/bank-bluenile-mashreq.png.asset.json";
-import faisalLogo from "@/assets/bank-faisal.png.asset.json";
-import bokLogo from "@/assets/bank-khartoum.png.asset.json";
-import nileLogo from "@/assets/bank-nile.png.asset.json";
-import omdurmanLogo from "@/assets/bank-omdurman.png.asset.json";
-import myCashyLogo from "@/assets/wallet-mycashy.png.asset.json";
+import blueNileLogo from "@/assets/bank-bluenile-mashreq.png";
+import faisalLogo from "@/assets/bank-faisal.png";
+import bokLogo from "@/assets/bank-khartoum.png";
+import nileLogo from "@/assets/bank-nile.png";
+import omdurmanLogo from "@/assets/bank-omdurman.png";
+import myCashyLogo from "@/assets/wallet-mycashy.png";
 
 // كل محتوى الموقع القابل للتعديل يُحدّث من هنا.
 export const SITE = {
@@ -92,12 +92,12 @@ const channel = (
 });
 
 export const BANKS: SupportChannel[] = [
-  channel("بنك الخرطوم (بنكك)", "Bank of Khartoum", "3779554", "BOK", bokLogo.url),
-  channel("بنك فيصل الإسلامي", "Faisal Islamic Bank", "51455024", "FIB", faisalLogo.url),
-  channel("بنك النيل", "Bank of Nile", "16954", "BN", nileLogo.url),
-  channel("بنك أم درمان الوطني", "Omdurman National Bank", "0927546", "ONB", omdurmanLogo.url),
-  channel("بنك النيل الأزرق المشرق", "Blue Nile Mashreq Bank", "69192227", "BNMB", blueNileLogo.url),
-  channel("ماي كاشي", "MyCashy", "400011653", "MC", myCashyLogo.url),
+  channel("بنك الخرطوم (بنكك)", "Bank of Khartoum", "3779554", "BOK", bokLogo),
+  channel("بنك فيصل الإسلامي", "Faisal Islamic Bank", "51455024", "FIB", faisalLogo),
+  channel("بنك النيل", "Bank of Nile", "16954", "BN", nileLogo),
+  channel("بنك أم درمان الوطني", "Omdurman National Bank", "0927546", "ONB", omdurmanLogo),
+  channel("بنك النيل الأزرق المشرق", "Blue Nile Mashreq Bank", "69192227", "BNMB", blueNileLogo),
+  channel("ماي كاشي", "MyCashy", "400011653", "MC", myCashyLogo),
   channel("بيبان", "BIBAN", "07040001165398", "BIBAN"),
 ];
 

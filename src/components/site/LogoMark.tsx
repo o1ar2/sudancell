@@ -1,4 +1,4 @@
-import logoAsset from "@/assets/logo-white.png.asset.json";
+import logoUrl from "@/assets/logo-white.png";
 import { cn } from "@/lib/utils";
 
 /** الشعار الأبيض الأصلي كما رفعه المالك، يُعرض كاملًا دون قصّ أو تلوين. */
@@ -11,7 +11,7 @@ export function LogoMark({
 }) {
   return (
     <img
-      src={logoAsset.url}
+      src={logoUrl}
       alt="شعار الخلية التكتيكية السودانية"
       width={900}
       height={900}

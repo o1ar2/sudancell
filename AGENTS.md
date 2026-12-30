@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Editable site content (links, account numbers, stats, FAQ) lives in `src/lib/site-config.ts`; sections in `src/components/site/` read from it. Why: placeholder values get replaced in one place.
+- The site also deploys to GitHub Pages as static files (`bun run build:pages`, output `dist/client`): list every page in `pages` in `vite.config.ts`, add no server functions or server routes, and commit images as real files in `src/assets/` instead of `.asset.json` pointers. Why: GitHub Pages has no server and no `/__l5e/` asset path.

@@ -9,10 +9,19 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+// `bun run build:pages` (GitHub Pages) ships only static files, so it skips Nitro. The regular
+// build keeps Nitro because Lovable hosting needs its server output.
+const isGitHubPages = process.env["GITHUB_PAGES"] === "true";
+
 export default defineConfig({
+  ...(isGitHubPages ? { nitro: false as const } : {}),
+  vite: { base: "/" },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    // Every public page must be listed here: GitHub Pages has no server to render the others.
+    pages: [{ path: "/" }],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false, failOnError: true },
   },
 });
